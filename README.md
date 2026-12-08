@@ -30,6 +30,9 @@ can be viewed online, or downloaded for personal use.
 The physical book can be purchased from Forward Movement:
 [shop.forwardmovement.org/product/2628](https://shop.forwardmovement.org/product/2628).
 
+The full text of the 1979 *Book of Common Prayer* can also be read online
+at [The Online Book of Common Prayer](https://www.bcponline.org/).
+
 ## The two lectionaries
 
 The Prayer Book has two lectionaries, and they are easy to confuse:
