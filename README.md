@@ -14,6 +14,22 @@ after 15:00, Evening Prayer leads. The layout is responsive from wide
 screens down to watch-sized ones, in light and dark modes, and the accent
 color follows the day's liturgical color.
 
+## The book
+
+This companion is a companion to one specific book: *The Book of Common
+Prayer: Gift Edition* — Forward Movement's gift edition of the 1979
+*Book of Common Prayer* (item 2628), whose page numbers are the ones
+given at every step.
+
+The book can be read online as
+[The Book of Common Prayer: Gift
+Edition](https://online.flippingbook.com/view/649969743/). This online
+version also includes red rubrics, principle feasts, and holy days. It
+can be viewed online, or downloaded for personal use.
+
+The physical book can be purchased from Forward Movement:
+[shop.forwardmovement.org/product/2628](https://shop.forwardmovement.org/product/2628).
+
 ## The two lectionaries
 
 The Prayer Book has two lectionaries, and they are easy to confuse:
