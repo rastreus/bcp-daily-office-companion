@@ -1,0 +1,534 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: oklch(0.991 0.004 84);
+  --surface: oklch(1 0 0);
+  --text: oklch(0.215 0.007 63);
+  --dim: oklch(0.5 0.013 75);
+  --border: oklch(0.905 0.013 82);
+  --accent: oklch(0.46 0.145 24);
+  --on-accent: oklch(1 0 0);
+  --focus: oklch(0.46 0.145 24);
+  /* Rubric red: one job, fixed all year, never the seasonal accent. */
+  --rubric: oklch(0.5 0.16 27);
+  --radius: 12px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: oklch(0.175 0.009 62);
+    --surface: oklch(0.225 0.011 62);
+    --text: oklch(0.925 0.021 84);
+    --dim: oklch(0.695 0.019 76);
+    --border: oklch(0.305 0.014 62);
+    --accent: oklch(0.715 0.105 28);
+    --on-accent: oklch(0.195 0.045 22);
+    --focus: oklch(0.72 0.11 28);
+    --rubric: oklch(0.72 0.14 27);
+  }
+
+  /* Serif reads bolder on black; drop the weight about 20 units. */
+  .font-semibold { font-weight: 580; }
+  .font-bold { font-weight: 680; }
+}
+
+/* The accent follows the day's liturgical color. Each value was checked
+   at 4.5:1 or better against --bg in its own mode, and the on-accent
+   pairing clears 4.5:1 as well. The accent's jobs: the selected day, the
+   season swatch, links, the focus ring, and the "said" state. */
+[data-liturgy="violet"] { --accent: oklch(0.45 0.16 300); --focus: oklch(0.45 0.16 300); }
+[data-liturgy="rose"] { --accent: oklch(0.52 0.17 12); --focus: oklch(0.52 0.17 12); }
+[data-liturgy="gold"] { --accent: oklch(0.52 0.12 78); --focus: oklch(0.52 0.12 78); }
+[data-liturgy="green"] { --accent: oklch(0.48 0.14 158); --focus: oklch(0.48 0.14 158); }
+[data-liturgy="red"] { --accent: oklch(0.52 0.2 27); --focus: oklch(0.52 0.2 27); }
+
+@media (prefers-color-scheme: dark) {
+  [data-liturgy="violet"] { --accent: oklch(0.78 0.12 300); --focus: oklch(0.78 0.12 300); }
+  [data-liturgy="rose"] { --accent: oklch(0.77 0.12 10); --focus: oklch(0.77 0.12 10); }
+  [data-liturgy="gold"] { --accent: oklch(0.84 0.12 88); --focus: oklch(0.84 0.12 88); }
+  [data-liturgy="green"] { --accent: oklch(0.78 0.12 158); --focus: oklch(0.78 0.12 158); }
+  [data-liturgy="red"] { --accent: oklch(0.75 0.16 27); --focus: oklch(0.75 0.16 27); }
+}
+
+/* Watch tier: true black in every theme, so the page blends with the
+   bezel; the dark-scheme accent and rubric values ride along. */
+[data-tier="watch"] {
+  --bg: #000;
+  --surface: oklch(0.16 0.004 62);
+  --text: oklch(0.93 0.015 84);
+  --dim: oklch(0.72 0.015 76);
+  --border: oklch(0.34 0.01 62);
+  --rubric: oklch(0.72 0.14 27);
+  --accent: oklch(0.75 0.13 27);
+  --focus: oklch(0.75 0.13 27);
+  --on-accent: oklch(0.16 0.02 40);
+}
+[data-tier="watch"][data-liturgy="violet"] { --accent: oklch(0.78 0.12 300); --focus: oklch(0.78 0.12 300); }
+[data-tier="watch"][data-liturgy="rose"] { --accent: oklch(0.77 0.12 10); --focus: oklch(0.77 0.12 10); }
+[data-tier="watch"][data-liturgy="gold"] { --accent: oklch(0.84 0.12 88); --focus: oklch(0.84 0.12 88); }
+[data-tier="watch"][data-liturgy="green"] { --accent: oklch(0.78 0.12 158); --focus: oklch(0.78 0.12 158); }
+[data-tier="watch"][data-liturgy="red"] { --accent: oklch(0.75 0.16 27); --focus: oklch(0.75 0.16 27); }
+
+/* ------------------------- fluid type (container units) ------------------ */
+
+/* The main column is a container; the type scale is set in cqi so the
+   density follows the column's own width, and the tier breakpoints are
+   written in em so a large system text size shifts tiers by itself. */
+.cq { container-type: inline-size; }
+
+.t-day {
+  font-size: clamp(1.375rem, 0.8rem + 6cqi, 2.5rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.t-office {
+  font-size: clamp(1.25rem, 0.9rem + 3.5cqi, 2rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.t-step {
+  font-size: clamp(1.0625rem, 0.9rem + 1.6cqi, 1.375rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.t-body {
+  font-size: clamp(0.9375rem, 0.85rem + 0.8cqi, 1.125rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+  hyphens: auto;
+}
+.t-label {
+  font-size: clamp(0.6875rem, 0.65rem + 0.3cqi, 0.8125rem);
+}
+
+/* ------------------------------- serif craft ----------------------------- */
+
+.font-book {
+  font-family: "Source Serif 4", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  font-optical-sizing: auto;
+  /* Oldstyle figures in running text; .lnum restores lining tabular
+     figures for page numbers, dates, and step numbers. */
+  font-variant-numeric: oldstyle-nums;
+}
+.lnum { font-variant-numeric: lining-nums tabular-nums; }
+
+/* Directions (rubrics) are set as the book sets them: serif italic, in
+   rubric red all year. Words to be said are serif roman; interface is
+   sans. Nothing else. */
+.rubric {
+  font-family: "Source Serif 4", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  font-style: italic;
+  color: var(--rubric);
+  hyphens: auto;
+}
+
+/* --------------------------------- labels -------------------------------- */
+
+/* Movement headings: serif small caps in the seasonal accent, with a
+   hairline rule running to the right edge. */
+.group-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.group-label {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  color: var(--accent);
+  font-size: clamp(0.9375rem, 0.85rem + 0.5cqi, 1.125rem);
+  line-height: 1.3;
+}
+.group-rule {
+  flex: 1 1 auto;
+  border-top: 1px solid var(--border);
+}
+
+/* Step labels: sans, small, muted — visibly a different kind of label
+   from the serif group headings. */
+.step-label {
+  font-size: clamp(0.6875rem, 0.65rem + 0.3cqi, 0.8125rem);
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* Small-caps eyebrow (kept for the collapsed-office summary line). */
+.eyebrow {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------- step grid ------------------------------- */
+
+/* The number shares a baseline row with the title; the step label, when
+   there is one, sits in the row above both. */
+.step {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+  align-items: baseline;
+  /* Fixed spacing between steps: a title-only row gets exactly this
+     and no reserved rubric-height space below it. */
+  padding-block: 0.45rem;
+}
+.step .step-label { grid-column: 2; grid-row: 1; }
+.step .s-num { grid-column: 1; grid-row: 1; text-align: right; }
+.step .s-main { grid-column: 2; grid-row: 1; min-width: 0; }
+.step.has-label .s-num,
+.step.has-label .s-main { grid-row: 2; }
+
+.s-titleline {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  /* The line carries the step-title size so the page number can be set
+     as a fraction of it (0.85em) rather than at body size. */
+  font-size: clamp(1.0625rem, 0.9rem + 1.6cqi, 1.375rem);
+}
+/* Page numbers are muted ink, never the accent: they are not links.
+   Regular weight, 0.85em of the title size, on the title's baseline. */
+.step-page {
+  color: var(--dim);
+  flex-shrink: 0;
+  font-size: 0.85em;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* Compact tier: the number column narrows. (At this tier the page number
+   leaves the title line and leads the rubric line instead.) */
+@container (max-width: 22.5em) {
+  .step {
+    grid-template-columns: 1.25em minmax(0, 1fr);
+    column-gap: 0.5rem;
+  }
+}
+
+.step-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  flex-wrap: wrap;
+}
+
+/* --------------------------- spoken sub-sequence ------------------------- */
+
+/* A step's spoken sequence (the invitatory, the salutation and
+   suffrages): 0.95em, a 1px rule at the left in the accent at 30%,
+   sub-numbers in small oldstyle figures, 0.5em between items. */
+.seq {
+  margin-top: 0.5rem;
+  border-left: 1px solid color-mix(in oklch, var(--accent) 30%, transparent);
+  padding-left: 0.75rem;
+  font-size: 0.95em;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  text-wrap: pretty;
+}
+/* All spoken text wraps prettily, so a label never strands a word. */
+.seq-part, .gloria-text, .spoken {
+  text-wrap: pretty;
+}
+.seq-item {
+  display: grid;
+  grid-template-columns: 1.5em minmax(0, 1fr) auto;
+  column-gap: 0.5rem;
+  align-items: baseline;
+}
+.seq-num {
+  font-size: 0.85em;
+  color: var(--dim);
+  text-align: right;
+}
+/* Speaker labels: sans small caps, muted. The words themselves are
+   roman serif (the .seq inherits .font-book). */
+.speaker {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-right: 0.55em;
+}
+.seq-page {
+  color: var(--dim);
+  font-size: 0.85em;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* ------------------------- Latin and Greek glosses ----------------------- */
+
+/* The gloss after a Latin or Greek title: roman, muted ink, inside
+   curly quotes — set in the same line as the italic original where it
+   fits, wrapping whole below it where it does not. */
+.latin-gloss {
+  font-style: normal;
+  color: var(--dim);
+}
+/* A small tag naming Greek titles, so they are not taken for Latin. */
+.greek-tag {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-style: normal;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.05em 0.45em;
+  margin-left: 0.5em;
+  vertical-align: 0.15em;
+  white-space: nowrap;
+}
+/* The gloss inside the GLORIA PATRI speaker label: roman serif, muted,
+   in its natural case, against the label's sans small caps. */
+.gloss-in-label {
+  font-family: "Source Serif 4", "Iowan Old Style", Palatino, Georgia, serif;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  font-size: 0.875rem;
+  color: var(--dim);
+}
+
+/* Below the wide tier (phone, compact, watch): the sequence keeps its
+   structure, and speaker labels — OFFICIANT, PEOPLE, ALL, GLORIA
+   PATRI — move onto their own line above the words, so an inline label
+   never pushes a single word ("us.") onto a line of its own. */
+@container (max-width: 48em) {
+  .seq-part .speaker {
+    display: block;
+    margin-right: 0;
+  }
+}
+
+/* ------------------------------ glossary terms --------------------------- */
+
+/* A liturgical term at its first appearance: dotted underline in muted
+   ink. Tapping opens a one-sentence definition in a small popover. */
+.term-wrap { position: relative; }
+.term {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  background: none;
+  border: 0;
+  border-bottom: 1px dotted var(--dim);
+  border-radius: 0;
+  padding: 0;
+  min-height: 0;
+  cursor: pointer;
+}
+.term-pop {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 0.35rem);
+  z-index: 50;
+  display: block;
+  width: max-content;
+  max-width: min(17rem, 72vw);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.5rem 0.625rem;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text);
+  text-align: left;
+  white-space: normal;
+}
+
+/* Wide tier: page numbers move into the right margin, like a book's
+   side notes. */
+@container (min-width: 48em) {
+  .s-titleline { position: relative; }
+  .step-page {
+    position: absolute;
+    right: -4.75rem;
+    top: 0;
+  }
+}
+
+/* --------------------------------- links --------------------------------- */
+
+.cite-link {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in oklch, var(--accent) 60%, transparent);
+  text-decoration-skip-ink: auto;
+  font-variant-emoji: text;
+}
+/* The arrow is an inline SVG in currentColor (never the ↗ character,
+   which iOS may draw as a color emoji); the span still carries the
+   text-presentation rule for any text fallback. */
+.cite-arrow {
+  font-variant-emoji: text;
+  white-space: nowrap;
+}
+.cite-arrow-svg {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  vertical-align: 0.15em;
+}
+
+/* ------------------------------ verse setting ---------------------------- */
+
+/* Verse lines: the first line starts flush, wrapped continuations
+   indent 1em, and the opening quotation mark hangs outside the margin. */
+.verse-line {
+  padding-left: 1em;
+  text-indent: -1em;
+  hanging-punctuation: first;
+  text-wrap: pretty;
+}
+.hang-q { margin-left: -0.42em; }
+
+/* ------------------------------- week strip ------------------------------ */
+
+/* A Sunday's numeral is tinted with that Sunday's own liturgical color. */
+.daycolor-violet { color: oklch(0.45 0.16 300); }
+.daycolor-rose { color: oklch(0.52 0.17 12); }
+.daycolor-gold { color: oklch(0.52 0.12 78); }
+.daycolor-green { color: oklch(0.48 0.14 158); }
+.daycolor-red { color: oklch(0.52 0.2 27); }
+@media (prefers-color-scheme: dark) {
+  .daycolor-violet { color: oklch(0.78 0.12 300); }
+  .daycolor-rose { color: oklch(0.77 0.12 10); }
+  .daycolor-gold { color: oklch(0.84 0.12 88); }
+  .daycolor-green { color: oklch(0.78 0.12 158); }
+  .daycolor-red { color: oklch(0.75 0.16 27); }
+}
+
+/* Today: the numeral itself, in the accent, ringed — not a third dot. */
+.day-num {
+  display: inline-block;
+  line-height: 1.3;
+  border-radius: 999px;
+  padding: 0.02em 0.34em;
+}
+.today-ring {
+  color: var(--accent);
+  box-shadow: 0 0 0 1.5px var(--accent);
+}
+.today-ring.on-accent {
+  color: var(--on-accent);
+  box-shadow: 0 0 0 1.5px var(--on-accent);
+}
+
+/* -------------------------------- watch tier ----------------------------- */
+
+.watch-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.1rem 0 0.25rem;
+}
+.watch-group .rule {
+  flex: 1 1 auto;
+  border-top: 1px solid var(--border);
+}
+.watch-group-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.watch-card {
+  scroll-snap-align: start;
+  text-align: center;
+  padding: 12% 0.25rem;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+/* The page number is the largest thing on a watch card: the user is
+   holding the book and needs the page first. */
+.watch-page {
+  font-size: 1.75rem;
+  line-height: 1.05;
+  font-weight: 600;
+}
+@media (shape: round) {
+  .watch-card { padding-inline: 16%; }
+}
+
+/* In short landscape, nothing sticks. */
+@media (max-height: 500px) {
+  .sticky-bar { display: none; }
+}
+
+/* Phone tap targets: at least 32px tall. */
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+/* Press feedback, only where motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+  button {
+    transition:
+      transform 150ms ease-out,
+      background-color 150ms ease-out,
+      color 150ms ease-out;
+  }
+  button:active {
+    transform: scale(0.97);
+  }
+}
