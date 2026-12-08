@@ -168,7 +168,7 @@ function HangingText({ text }: { text: string }) {
 /** One spoken exchange inside a step's sub-sequence: who says it, and
  *  the words themselves, shown in full. */
 interface SeqPart {
-  speaker?: "Officiant" | "People" | "All";
+  speaker?: "Officiant" | "People" | "All" | "Reader";
   text: string;
   /** An italic segment set right after the text (the Dismissal's
    *  "Amen."). */
@@ -436,6 +436,20 @@ function dismissalSequence(lit: LiturgicalDay): SeqItem[] {
   ];
 }
 
+/** The conclusion of every lesson, in both offices: the reader's
+ *  declaration and the people's answer, shown inside the lesson step
+ *  after its citation. */
+function lessonConclusion(): SeqItem[] {
+  return [
+    {
+      parts: [
+        { speaker: "Reader", text: "The Word of the Lord." },
+        { speaker: "People", text: "Thanks be to God." },
+      ],
+    },
+  ];
+}
+
 /** The one prescribed opening sentence for the season, with its
  *  scripture reference: Morning Prayer pp. 75–78, Evening Prayer p. 115
  *  (in Lent, the sentence from p. 76 that Evening Prayer allows). */
@@ -595,6 +609,7 @@ function morningGroups(
           headline: formatCitation(day.lessonOne.trim()),
           link: true,
           rubric: "Sit.",
+          sequence: lessonConclusion(),
         },
         { ...canticleStep(lit.canticleAfterFirst), rubric: "Stand." },
         {
@@ -602,6 +617,7 @@ function morningGroups(
           headline: formatCitation(day.lessonTwo.trim()),
           link: true,
           rubric: "Sit.",
+          sequence: lessonConclusion(),
         },
         { ...canticleStep(lit.canticleAfterSecond), rubric: "Stand." },
         { headline: "The Apostles’ Creed", rubric: "Stand.", page: "96" },
@@ -636,6 +652,7 @@ function morningGroups(
           page: "101",
         },
         { headline: "The General Thanksgiving", page: "101" },
+        { headline: "A Prayer of St. Chrysostom", page: "102" },
         {
           headline: "The Dismissal",
           sequence: dismissalSequence(lit),
@@ -677,6 +694,7 @@ function eveningGroups(
             headline: formatCitation(lessons[0] ?? ""),
             link: true,
             rubric: "Sit.",
+            sequence: lessonConclusion(),
           },
           // In Evening Prayer the canticles are printed in the office
           // itself: Magnificat p. 119, Nunc dimittis p. 120.
@@ -686,6 +704,7 @@ function eveningGroups(
             headline: formatCitation(lessons.slice(1).join(" · ")),
             link: true,
             rubric: "Sit.",
+            sequence: lessonConclusion(),
           },
           { ...canticleStep(nuncDimittis), rubric: "Stand.", page: "120" },
         ]
@@ -695,6 +714,7 @@ function eveningGroups(
             headline: formatCitation(lessons[0] ?? ""),
             link: true,
             rubric: "Sit.",
+            sequence: lessonConclusion(),
           },
           { ...canticleStep(magnificat), rubric: "Stand.", page: "119" },
         ];
@@ -755,6 +775,7 @@ function eveningGroups(
           page: collectPage ? String(collectPage) : "211",
         },
         eveningDayCollect(dow),
+        { headline: "A Collect for Aid against Perils", page: "124" },
         {
           headline: "Prayer for Mission",
           detail: EP_MISSION,
@@ -768,6 +789,7 @@ function eveningGroups(
           page: "125",
         },
         { headline: "The General Thanksgiving", page: "125" },
+        { headline: "A Prayer of St. Chrysostom", page: "126" },
         {
           headline: "The Dismissal",
           sequence: dismissalSequence(lit),
